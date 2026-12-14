@@ -34,6 +34,8 @@ export default function Navbar() {
         {isAuth ? (
           <>
             {user?.role !== 'teacher' && <Link to="/search" className="nav-link">Search</Link>}
+            {user?.role === 'teacher' && <Link to="/quiz/my" className="nav-link">My Quizzes</Link>}
+            {user?.role === 'student' && <Link to="/quiz/available" className="nav-link">Quizzes</Link>}
             <Link to={dashboardPath} className="nav-link">Dashboard</Link>
             <div className="nav-divider" />
             <span className={`role-badge ${user?.role}`}>{user?.role}</span>

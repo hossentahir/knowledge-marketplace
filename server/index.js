@@ -76,6 +76,7 @@ app.use('/api/messages',      require('./routes/messages'));
 app.use('/api/conversations', require('./routes/conversations'));
 app.use('/api/profile',       require('./routes/profile'));
 app.use('/api/users',         require('./routes/users'));
+app.use('/api/quiz',          require('./routes/quiz'));
 
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', message: 'Backend is running' }));
 

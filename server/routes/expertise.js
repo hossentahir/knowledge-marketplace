@@ -26,6 +26,17 @@ router.post('/', auth, authorize('teacher'), async (req, res) => {
   }
 });
 
+// GET /api/expertise/my — teacher only
+// Returns the calling teacher's own listings (used by the quiz generator dropdown)
+router.get('/my', auth, authorize('teacher'), async (req, res) => {
+  try {
+    const listings = await Expertise.find({ teacher: req.user.id }).lean();
+    res.json(listings);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
 // GET /api/expertise/search?query=
 // Only students can search teacher expertise
 router.get('/search', auth, authorize('student'), async (req, res) => {
